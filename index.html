@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NeuroTest AI | Domain Expansion</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="void-background"></div>
+
+    <!-- Top Navigation -->
+    <div id="topNav" class="hidden">
+        <div class="nav-left">
+            <button class="nav-btn" onclick="returnToLang()">
+                <i class="fa-solid fa-globe"></i>
+                <span id="navLang">Til</span>
+            </button>
+        </div>
+        <div class="nav-right">
+            <button class="nav-btn creator-btn" onclick="openTelegram('creator')">
+                <i class="fa-solid fa-user-astronaut"></i>
+                <span id="navCreator">Sayt Yaratuvchisi</span>
+            </button>
+            <button class="nav-btn feedback-btn" onclick="openTelegram('feedback')">
+                <i class="fa-solid fa-comment-dots"></i>
+                <span id="navFeedback">Savol va Takliflar</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="glass-container">
+        
+        <!-- Section 1: Language Selection -->
+        <section id="langSection">
+            <h1 class="glitch-text">NeuroTest AI</h1>
+            <p class="subtitle" id="langSubtitle">Interfeys tilini tanlang</p>
+            <div class="lang-buttons">
+                <button class="option-btn" onclick="selectLanguage('uz')">
+                    <span>🇺🇿</span> O'zbekcha
+                </button>
+                <button class="option-btn" onclick="selectLanguage('ru')">
+                    <span>🇷🇺</span> Русский
+                </button>
+                <button class="option-btn" onclick="selectLanguage('en')">
+                    <span>🇺🇸</span> English
+                </button>
+            </div>
+        </section>
+
+        <!-- Section 2: Name Input -->
+        <section id="nameSection" class="hidden">
+            <div class="science-badge" id="scienceBadge">Verified</div>
+            <h2 id="nameTitle">Ismingizni kiriting</h2>
+            <input type="text" id="nameInput" class="gojo-input" placeholder="To'liq ism..." autocomplete="off">
+            <p id="nameError" class="error-text hidden"></p>
+            <button class="gojo-btn" id="nameBtn" onclick="submitName()">
+                <span>Tizimga kirish</span>
+            </button>
+            <p class="security-check" id="secureText">Shaxsiy ma'lumotlar shifrlangan</p>
+        </section>
+
+        <!-- Section 3: Intro / Loading -->
+        <section id="introSection" class="hidden">
+            <h2 id="introTitle" class="glitch-text">Xush kelibsiz</h2>
+            <p id="introText" class="manipulation-text">Tahlil boshlanmoqda...</p>
+            
+            <!-- Authenticity Box -->
+            <div class="authenticity-box" id="authenticityBox">
+                <p class="auth-text" id="authText1">🔒 256-bit SSL himoya</p>
+                <p class="auth-text" id="authText2">🧠 AI neyron tahlil faol</p>
+                <p class="auth-text" id="authText3">⚡ Haqiqiy neyron tarmoq testi</p>
+            </div>
+            
+            <button id="startBtn" class="gojo-btn" onclick="startTest()">
+                <span>Testni Boshlash</span>
+            </button>
+        </section>
+
+        <!-- Section 4: Quiz -->
+        <section id="quizSection" class="hidden">
+            <div class="timer-container">
+                <svg class="timer-svg" viewBox="0 0 100 100">
+                    <circle class="timer-circle-bg" cx="50" cy="50" r="45"></circle>
+                    <circle id="timerProgress" class="timer-circle-fg" cx="50" cy="50" r="45"></circle>
+                </svg>
+                <div id="timerText">30</div>
+            </div>
+            <div class="progress-bar"><div id="progressFill"></div></div>
+            <div id="questionCounter">Savol 1/25</div>
+            <div id="questionText" class="question-box"></div>
+            <div id="answersContainer"></div>
+        </section>
+
+        <!-- Section 5: Results -->
+        <section id="resultSection" class="hidden">
+            <h2 id="resultTitle">Natija</h2>
+            <div class="chart-wrapper">
+                <canvas id="resultChart"></canvas>
+            </div>
+            <div class="score-display">
+                <span id="iqText">Ball:</span> 
+                <span id="iqScore">0</span>
+            </div>
+            <p id="resultDesc" class="manipulation-text"></p>
+            
+            <button class="gojo-btn" id="copyBtn" onclick="copyResults()">
+                <i class="fa-solid fa-share"></i>
+                <span id="copyBtnText">Natijani ulashish</span>
+            </button>
+            <button class="option-btn secondary-btn" id="homeBtn" onclick="goHome()">
+                <i class="fa-solid fa-rotate-right"></i>
+                <span id="homeBtnText">Qayta ishlash</span>
+            </button>
+        </section>
+
+    </div>
+
+    <!-- Confetti for Special User -->
+    <div id="confettiContainer" class="confetti-container hidden"></div>
+
+    <script src="main.js"></script>
+</body>
+</html>
